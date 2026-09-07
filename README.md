@@ -1,3 +1,5 @@
-# Do Money — Politique de confidentialité
+# Do Money — pages publiques
 
-Page publiée par GitHub Pages : `index.html` (aussi servie sous `privacy.html`).
+Publiées par GitHub Pages :
+- `index.html` / `privacy.html` — politique de confidentialité
+- `assistance.html` / `support.html` — assistance
