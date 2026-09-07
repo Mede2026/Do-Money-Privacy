@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Money — Politique de confidentialité</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         max-width: 760px; margin: 2rem auto; padding: 0 1.2rem; color: #1c1c1e; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e6e6e6; background: #161618; } a { color: #6db3ff; } }
+  h1 { font-size: 1.7rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+  .maj { color: #888; font-size: .9rem; }
+  code { background: rgba(127,127,127,.18); padding: .1em .35em; border-radius: 4px; }
+  ul { padding-left: 1.2rem; }
+  .encadre { border-left: 3px solid #3a84ff; padding: .6rem 1rem; background: rgba(58,132,255,.08); border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>Politique de confidentialité — Do Money</h1>
+<p class="maj">En vigueur le 30 juin 2026 · Dernière mise à jour : 7 septembre 2026</p>
+
+<p><strong>Do Money</strong> est une application de finances personnelles et familiales et de tenue
+de livres d'entreprise. Elle est conçue pour un usage privé, dans le respect de la
+<strong>Loi 25</strong> (Québec) et des règles de l'App Store sur les données financières.</p>
+
+<div class="encadre">
+<strong>En résumé :</strong> tes données financières restent dans <strong>ton iCloud privé</strong>.
+Le développeur n'y a pas accès, ne les collecte pas, ne les vend pas et ne les partage avec aucun
+tiers. Aucun serveur tiers ne stocke tes transactions.
+</div>
+
+<h2>1. Quelles données l'app traite</h2>
+<ul>
+  <li>Les données financières que tu saisis ou importes : comptes, transactions, catégories, soldes,
+      budgets, pièces justificatives (reçus/factures), notes.</li>
+  <li>Les fichiers que tu importes toi-même (relevés OFX/QFX/CSV, exports Banktivity, commandes Amazon).</li>
+  <li>Des réglages locaux (préférences d'affichage, livre actif).</li>
+</ul>
+
+<h2>2. Où vivent tes données</h2>
+<ul>
+  <li><strong>Sur ton appareil</strong> et dans <strong>ton iCloud privé</strong> (Apple CloudKit), sous
+      ton propre compte Apple. Le développeur n'a aucun accès à cette base.</li>
+  <li>Le <strong>partage familial</strong> (le cas échéant) se fait via <strong>CloudKit (CKShare)</strong>
+      entre tes propres comptes iCloud — pas via un serveur tiers.</li>
+  <li>Les <strong>widgets</strong>, l'index <strong>Spotlight</strong> et les <strong>notifications</strong>
+      lisent un instantané local, sur l'appareil seulement.</li>
+  <li>Les <strong>sauvegardes automatiques</strong> (fichier JSON quotidien) sont écrites dans ton
+      iCloud Drive, ou dans le dossier Documents de l'app si iCloud est désactivé.</li>
+  <li>Aucune donnée financière n'est envoyée au développeur ni à un service d'analyse.</li>
+</ul>
+
+<h2>3. Sécurité</h2>
+<ul>
+  <li>Verrouillage optionnel par <strong>Face ID / Touch ID</strong> à l'ouverture.</li>
+  <li>Les <strong>numéros de compte/carte</strong> ne sont pas conservés en clair (routage par empreinte
+      chiffrée).</li>
+  <li>Les <strong>clés d'API IA</strong> (voir §5) sont stockées dans le <strong>Trousseau (Keychain)</strong>
+      chiffré, jamais en clair.</li>
+</ul>
+
+<h2>4. iCloud (Apple)</h2>
+<p>La synchronisation et le partage reposent sur iCloud/CloudKit d'Apple. Le traitement de ces données
+par Apple est régi par la <a href="https://www.apple.com/legal/privacy/">politique de confidentialité
+d'Apple</a>. Tu peux désactiver iCloud pour l'app dans les réglages de ton appareil.</p>
+
+<h2>5. Fonctions d'intelligence artificielle (optionnelles)</h2>
+<p>Ces fonctions sont <strong>désactivées tant que tu n'as pas saisi ta propre clé d'API</strong> dans
+les réglages. Sans clé, l'app fonctionne entièrement, et aucune donnée n'est envoyée à une IA. Aucun
+montant, solde ou total n'est jamais calculé par une IA : elle ne fait que <em>proposer</em>, et tu
+confirmes.</p>
+<p>Fournisseurs possibles, au choix et avec ta clé : <strong>Anthropic</strong> (Claude),
+<strong>Google Gemini</strong>, <strong>Groq</strong> (dictée vocale), et, en repli pour Anthropic,
+<strong>Amazon Bedrock</strong> avec la région canadienne. Chaque envoi est journalisé dans l'app
+(Réglages ▸ Journal), avec le fournisseur qui a réellement répondu.</p>
+<ul>
+  <li><strong>Textes</strong> (suggestion de catégorie, explication, description d'un voyage, revue des
+      règles d'import) : un <strong>caviardage local</strong> retire les numéros de compte, de carte,
+      d'assurance sociale et de téléphone <em>avant</em> tout envoi ; seuls le libellé et le montant de la
+      transaction concernée partent.</li>
+  <li><strong>Images</strong> (relevé ancien photographié ou en PDF, captures d'écran d'achats Apple ou
+      Amazon) : l'image part <strong>telle quelle</strong> au fournisseur choisi. L'app te demande de
+      noircir les numéros de compte ou de dossier avant de capturer.</li>
+  <li><strong>Dictée vocale</strong> : l'audio est transcrit par le fournisseur choisi, puis effacé.</li>
+</ul>
+<p>Le traitement chez ces fournisseurs est régi par leurs propres politiques. Tu peux retirer ta clé à
+tout moment : la fonction s'éteint aussitôt.</p>
+
+<h2>5 bis. Taux de change (optionnel)</h2>
+<p>Le bouton « Taux du jour » interroge un service public de taux de référence
+(<code>frankfurter.app</code>, données de la Banque centrale européenne). Seuls deux codes de devise
+et une date sont transmis — jamais un montant, un compte ou une donnée personnelle. Le taux obtenu
+n'est qu'une proposition modifiable.</p>
+
+<h2>6. Ce que l'app ne fait pas</h2>
+<ul>
+  <li>Pas de <strong>vente</strong> ni de <strong>partage publicitaire</strong> de données.</li>
+  <li>Pas de <strong>pistage</strong> entre apps, pas de SDK publicitaire.</li>
+  <li>Pas de collecte de données par le développeur.</li>
+</ul>
+
+<h2>7. Tes contrôles</h2>
+<ul>
+  <li><strong>Export complet</strong> de tes données (JSON) à tout moment — elles ne sont jamais captives.</li>
+  <li><strong>Suppression</strong> : efface les données dans l'app, ou retire l'app et ses données iCloud.</li>
+</ul>
+
+<h2>8. Enfants</h2>
+<p>L'app n'est pas destinée aux enfants et ne collecte pas sciemment de données les concernant.</p>
+
+<h2>9. Contact</h2>
+<p>Pour toute question relative à cette politique : <a href="mailto:dev.pnyx.appstore@gmail.com">dev.pnyx.appstore@gmail.com</a>.</p>
+
+<h2>10. Modifications</h2>
+<p>Cette politique peut être mise à jour ; la date « Dernière mise à jour » ci-dessus en fait foi.</p>
+
+</body>
+</html>
