@@ -18,7 +18,7 @@
 </head>
 <body>
 <h1>Politique de confidentialité — Do Money</h1>
-<p class="maj">En vigueur le 30 juin 2026 · Dernière mise à jour : 9 septembre 2026</p>
+<p class="maj">En vigueur le 30 juin 2026 · Dernière mise à jour : 23 décembre 2026</p>
 
 <p><strong>Do Money</strong> est une application de finances personnelles et familiales et de tenue
 de livres d'entreprise. Elle est conçue pour un usage privé, dans le respect de la
@@ -27,15 +27,20 @@ de livres d'entreprise. Elle est conçue pour un usage privé, dans le respect d
 <div class="encadre">
 <strong>En résumé :</strong> tes données financières restent dans <strong>ton iCloud privé</strong>.
 Le développeur n'y a pas accès, ne les collecte pas, ne les vend pas et ne les partage avec aucun
-tiers. Aucun serveur tiers ne stocke tes transactions.
+tiers. Seules les fonctions d'IA optionnelles (§5), avec ta clé et ton accord, envoient de tes données à un
+fournisseur tiers.
 </div>
 
 <h2>1. Quelles données l'app traite</h2>
 <ul>
   <li>Les données financières que tu saisis ou importes : comptes, transactions, catégories, soldes,
-      budgets, pièces justificatives (reçus/factures), notes.</li>
+      budgets, pièces justificatives (reçus/factures), notes. Une image que tu joins perd ses détails cachés
+      (position, appareil, date, vignette) ; si l'app ne peut pas les retirer, ou si le fichier semble incomplet, elle garde
+      l'original tel quel et te le dit. Un document PDF peut garder ses propres renseignements (auteur, date), et une
+      photo déjà placée dans ce PDF peut garder les siens (position, appareil, date).</li>
   <li>Les fichiers que tu importes toi-même (relevés OFX/QFX/CSV, exports Banktivity, commandes Amazon).</li>
-  <li>Des réglages locaux (préférences d'affichage, livre actif).</li>
+  <li>Des réglages (préférences d'affichage, livre actif, membres du ménage, contacts) ; une partie suit tes
+      appareils par ton iCloud.</li>
 </ul>
 
 <h2>2. Où vivent tes données</h2>
@@ -43,10 +48,17 @@ tiers. Aucun serveur tiers ne stocke tes transactions.
   <li><strong>Sur ton appareil</strong> et dans <strong>ton iCloud privé</strong> (Apple CloudKit), sous
       ton propre compte Apple. Le développeur n'a aucun accès à cette base.</li>
   <li>Le <strong>partage familial</strong> (le cas échéant) se fait via <strong>CloudKit (CKShare)</strong>
-      entre tes propres comptes iCloud — pas via un serveur tiers.</li>
+      entre ton compte iCloud et celui des personnes que tu invites — pas via un serveur tiers. Le livre de
+      l'entreprise n'est jamais partagé. Tes clés d'API IA et ton choix de modèle, eux, suivent le partage.</li>
   <li>Les <strong>widgets</strong>, l'index <strong>Spotlight</strong> et les <strong>notifications</strong>
-      lisent un instantané local, sur l'appareil seulement.</li>
-  <li>Les <strong>sauvegardes automatiques</strong> (fichier JSON quotidien) sont écrites dans ton
+      sont alimentés sur l'appareil seulement. Les noms de tes comptes, marchands, catégories et budgets sont
+      aussi donnés à <strong>Siri</strong> ; ce que Siri et Apple Intelligence en font relève d'Apple, qui peut
+      traiter une demande dans son nuage privé. La recherche se désactive dans Réglages ▸ Conseiller IA.</li>
+  <li>Restent <strong>sur l'appareil seulement</strong> : la corbeille (transactions supprimées et leurs pièces
+      jointes, 60 jours), une saisie interrompue (24 heures au plus) et le Journal de l'app, sauf si tu
+      l'exportes toi-même. Le conseiller IA peut lire la corbeille et le Journal pour te répondre (§5).</li>
+  <li>Les <strong>sauvegardes automatiques</strong> (au plus une par jour : un dossier avec un fichier
+      JSON et tes pièces jointes) sont écrites dans ton
       iCloud Drive, ou dans le dossier Documents de l'app si iCloud est désactivé.</li>
   <li>Aucune donnée financière n'est envoyée au développeur ni à un service d'analyse.</li>
 </ul>
@@ -54,10 +66,14 @@ tiers. Aucun serveur tiers ne stocke tes transactions.
 <h2>3. Sécurité</h2>
 <ul>
   <li>Verrouillage optionnel par <strong>Face ID / Touch ID</strong> à l'ouverture.</li>
-  <li>Les <strong>numéros de compte/carte</strong> ne sont pas conservés en clair (routage par empreinte
-      chiffrée).</li>
+  <li>Le <strong>numéro de compte</strong> inscrit dans un relevé OFX ou QFX n'est pas conservé en clair
+      (routage par empreinte chiffrée).</li>
   <li>Les <strong>clés d'API IA</strong> (voir §5) sont stockées dans le <strong>Trousseau (Keychain)</strong>
-      chiffré, jamais en clair.</li>
+      chiffré, synchronisé entre tes appareils. Une <strong>copie</strong> est aussi rangée dans ton fichier de
+      finances, que tu le partages ou non : iCloud la chiffre, mais sur l'appareil elle n'a pas d'autre protection
+      que celle de l'appareil lui-même. Si tu partages ce fichier, <strong>chaque personne invitée reçoit tes
+      clés</strong> : l'app les garde dans son Trousseau et s'en sert une fois qu'elle a donné son accord sur son
+      propre appareil. Ses appels sont facturés sur ton compte chez le fournisseur.</li>
 </ul>
 
 <h2>4. iCloud (Apple)</h2>
@@ -67,33 +83,52 @@ d'Apple</a>. Tu peux désactiver iCloud pour l'app dans les réglages de ton app
 
 <h2>5. Fonctions d'intelligence artificielle (optionnelles)</h2>
 <p>Ces fonctions sont <strong>désactivées tant que tu n'as pas saisi ta propre clé d'API</strong> dans
-les réglages. Sans clé, l'app fonctionne entièrement, et aucune donnée n'est envoyée à une IA. Aucun
+les réglages <strong>et donné ton accord au fournisseur</strong>, sur chaque appareil. Sans clé, l'app
+fonctionne entièrement, et aucune donnée n'est envoyée à une IA tierce ; seul le modèle d'Apple qui tourne
+sur l'appareil peut servir, sans que rien n'en sorte. Aucun
 montant, solde ou total n'est jamais calculé par une IA : elle ne fait que <em>proposer</em>, et tu
-confirmes.</p>
+confirmes, sauf pour les actions du conseiller que tu as toi-même autorisées d'avance.</p>
 <p>Fournisseurs possibles, au choix et avec ta clé : <strong>Anthropic</strong> (Claude),
-<strong>Google Gemini</strong>, <strong>Groq</strong> (dictée vocale), et, en repli pour Anthropic,
-<strong>Amazon Bedrock</strong> avec la région canadienne. Chaque envoi est journalisé dans l'app
-(Réglages ▸ Journal), avec le fournisseur qui a réellement répondu.</p>
+<strong>Google Gemini</strong>, <strong>OpenAI</strong> (GPT), <strong>Groq</strong> (textes et dictée vocale,
+jamais d'images), et, en repli pour Anthropic, <strong>Amazon Bedrock</strong>, dans la région canadienne par
+défaut (réglable). Si un fournisseur ne répond pas, l'app peut passer au suivant, parmi ceux à qui tu as donné
+ton accord. Chaque appel mené à terme est journalisé dans l'app (Réglages ▸ Journal), avec le fournisseur qui a
+réellement répondu.</p>
 <ul>
   <li><strong>Textes</strong> (suggestion de catégorie, explication, description d'un voyage, revue des
-      règles d'import) : un <strong>caviardage local</strong> retire les numéros de compte, de carte,
-      d'assurance sociale et de téléphone <em>avant</em> tout envoi ; seuls le libellé et le montant de la
-      transaction concernée partent.</li>
+      règles d'import, échéancier ou relevé lu sur l'appareil, analyse de tes finances) : un <strong>caviardage
+      local</strong> masque les suites d'au moins sept chiffres (numéros de compte, de carte, d'assurance sociale,
+      de téléphone), sauf les quatre derniers, <em>avant</em> tout envoi. Selon la fonction partent les libellés,
+      noms de marchands, notes, catégories, dates, soldes et montants nécessaires. Après un import, si tu as donné
+      ton accord, l'app peut envoyer d'elle-même des libellés, des jours du mois et des catégories, sans montant,
+      pour trouver des règles.</li>
   <li><strong>Images</strong> (relevé ancien photographié ou en PDF, captures d'écran d'achats Apple ou
-      Amazon) : l'image part <strong>telle quelle</strong> au fournisseur choisi. L'app te demande de
-      noircir les numéros de compte ou de dossier avant de capturer.</li>
-  <li><strong>Dictée vocale</strong> : l'audio est transcrit par le fournisseur choisi, puis effacé.</li>
+      Amazon, reçu photographié ou première page d'un reçu en PDF ou de plusieurs pages) : tout ce qui est visible part <strong>tel quel</strong> au fournisseur choisi. Pour un relevé
+      et pour toute image confiée au conseiller, l'app te rappelle de noircir les numéros de compte ou de dossier ;
+      pour des captures d'achats, de masquer ce que tu ne veux pas envoyer. L'app n'envoie
+      jamais le fichier d'origine : elle dessine l'image et en fabrique une nouvelle, sans rien recopier de ce que le
+      fichier cachait (position GPS, appareil, date, commentaires, vignette). Une image très longue (capture défilante,
+      long ticket) part en plusieurs morceaux, et l'écran dit combien. Si cette nouvelle image ne peut pas être
+      faite, ou si le fichier est abîmé ou incomplet, rien ne part. Un reçu ne
+      part que chez un fournisseur à qui tu as donné ton accord. Dans « Nouvelle transaction », cet accord suffit :
+      l'image part dès que tu la choisis, sans autre confirmation ni rappel de noircir, et l'écran nomme le
+      fournisseur pendant et après la lecture. Dans le conseiller, l'app nomme le fournisseur et attend en plus ta
+      confirmation.</li>
+  <li><strong>Dictée vocale</strong> : l'audio part tel quel chez Groq, avec ton accord, pour être transcrit ; l'app
+      efface son enregistrement de l'appareil dès que tu arrêtes de dicter (si tu
+      fermes l'écran ou quittes l'app en pleine dictée, au plus tard à la dictée suivante).</li>
   <li><strong>Conseiller IA avec actions</strong> (depuis septembre 2026) : à ta demande, le conseiller peut
       <strong>lire</strong> la liste de tes comptes et chercher dans tes transactions (libellé, montant, date,
-      compte, catégorie — après caviardage), et <strong>proposer</strong> d'ajouter ou de modifier une
+      compte, catégorie — après caviardage), et dans le texte reconnu de tes pièces jointes ; un portrait de tes
+      finances (comptes, soldes, totaux) accompagne tes questions. Il peut aussi <strong>proposer</strong> d'ajouter ou de modifier une
       transaction ou de créer un virement entre comptes. <strong>Aucune écriture n'a lieu sans ton accord
       explicite</strong> : l'app te présente l'action et tu choisis « refuser », « une fois » ou « toujours »
       pour ce type d'action (choix retirable à tout moment dans Réglages ▸ Conseiller IA). Chaque action est
       affichée dans la conversation, conservée avec elle et inscrite au journal de l'app. Les conversations
-      sont enregistrées dans <strong>ton</strong> iCloud privé (jamais partagées) et supprimables d'un geste. <strong>Depuis le 9 septembre 2026</strong>, le conseiller peut agir sur tout ce que l'app sait faire (52 actions : lire tes comptes, transactions, budgets, rapports… ; ajouter, modifier, ventiler, catégoriser, planifier, virer, régler une anomalie, ajuster un solde, créer un rapport, modifier des réglages ; et, avec une confirmation à chaque fois, supprimer, annuler un import, clore ou rouvrir un exercice). Trois niveaux : la lecture est libre mais toujours visible dans la conversation ; l'écriture exige ton accord (« une fois » ou « toujours » par type d'action et par fichier, révocable dans Réglages) ; les actions sensibles exigent une confirmation à chaque fois, jamais d'avance. Chaque action reste annulable depuis sa carte pendant la session et est journalisée. Le conseiller n'a jamais accès à tes clés API, ne peut ni effacer toutes tes données, ni restaurer une sauvegarde, ni partager ton fichier, ni changer d'écran. Seuls les libellés et notes envoyés au fournisseur d'IA sont caviardés ; les identifiants techniques et les montants ne le sont pas (nécessaires pour agir juste) — aucun montant n'est jamais calculé par l'IA.</li>
+      sont enregistrées dans <strong>ton</strong> iCloud privé (jamais partagées) et supprimables d'un geste. <strong>Depuis le 9 septembre 2026</strong>, le conseiller peut agir sur presque tout ce que l'app sait faire (lire tes comptes, transactions, budgets, rapports… ; ajouter, modifier, ventiler, catégoriser, planifier, virer, régler une anomalie, ajuster un solde, créer un rapport, modifier des réglages ; et, avec une confirmation à chaque fois sauf « Tout autoriser », supprimer, annuler un import, clore ou rouvrir un exercice). Trois niveaux : la lecture est libre mais toujours visible dans la conversation ; l'écriture exige ton accord (« une fois » ou « toujours » par type d'action et par fichier, révocable dans Réglages) ; les actions sensibles exigent une confirmation à chaque fois, sauf si tu as toi-même choisi « Tout autoriser » dans les Réglages. La plupart des actions restent annulables depuis leur carte ou le Centre IA, et toutes sont journalisées. Le conseiller n'a jamais accès à tes clés API, ne peut ni effacer toutes tes données, ni restaurer une sauvegarde, ni partager ton fichier ; il n'ouvre un écran que si tu touches le bouton qu'il propose. Seuls les libellés et notes envoyés au fournisseur d'IA sont caviardés ; les identifiants techniques et les montants ne le sont pas (nécessaires pour agir juste) — aucun montant n'est jamais calculé par l'IA.</li>
 </ul>
-<p>Le traitement chez ces fournisseurs est régi par leurs propres politiques. Tu peux retirer ta clé à
-tout moment : la fonction s'éteint aussitôt.</p>
+<p>Le traitement chez ces fournisseurs est régi par leurs propres politiques. Tu peux retirer ta clé ou ton
+accord à tout moment : plus rien ne part chez ce fournisseur.</p>
 
 <h2>5 bis. Taux de change (optionnel)</h2>
 <p>Le bouton « Taux du jour » interroge un service public de taux de référence
@@ -111,7 +146,8 @@ n'est qu'une proposition modifiable.</p>
 <h2>7. Tes contrôles</h2>
 <ul>
   <li><strong>Export complet</strong> de tes données (JSON) à tout moment — elles ne sont jamais captives.</li>
-  <li><strong>Suppression</strong> : efface les données dans l'app, ou retire l'app et ses données iCloud.</li>
+  <li><strong>Suppression</strong> : efface les données dans l'app, ou retire l'app et ses données iCloud.
+      Une transaction que tu supprimes reste 60 jours dans la corbeille de l'appareil ; tu peux l'en retirer plus tôt.</li>
   <li><strong>Permissions du conseiller IA</strong> : Réglages ▸ Conseiller IA liste les actions acceptées
       « toujours » ; chacune se retire d'un tap, et « Tout redemander » remet l'approbation à chaque fois.</li>
 </ul>
