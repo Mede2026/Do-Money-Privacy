@@ -18,7 +18,7 @@
 </head>
 <body>
 <h1>Assistance — Do Money</h1>
-<p class="maj">Dernière mise à jour : 7 septembre 2026</p>
+<p class="maj">Dernière mise à jour : 24 décembre 2026</p>
 
 <p><strong>Do Money</strong> est une application de finances personnelles et familiales et de tenue de
 livres d'entreprise, pour iPhone, iPad et Mac. Tes données restent dans ton iCloud privé
@@ -27,14 +27,15 @@ livres d'entreprise, pour iPhone, iPad et Mac. Tes données restent dans ton iCl
 <div class="encadre">
 <strong>Nous joindre :</strong> <a href="mailto:dev.pnyx.appstore@gmail.com">dev.pnyx.appstore@gmail.com</a>.
 Pour un problème, joins la version de l'app (Réglages ▸ À propos) et, si possible, une copie du journal
-(Réglages ▸ Journal). Réponse habituellement sous quelques jours.
+(Réglages ▸ Dépannage ▸ Journal). Réponse habituellement sous quelques jours.
 </div>
 
 <h2>Questions fréquentes</h2>
 
 <h3>Comment importer un relevé bancaire ?</h3>
 <p>Télécharge le relevé au format <strong>OFX ou QFX</strong> depuis le site de ta banque, puis dans
-l'app : <em>Plus ▸ Import / export ▸ Importer un ou plusieurs relevés OFX / QFX</em>. Tu peux aussi
+l'app : <em>Import / export ▸ Importer un ou plusieurs relevés OFX / QFX</em>. Cet écran, comme les autres
+nommés sur cette page, est dans l'onglet <em>Plus</em> sur iPhone et dans la barre latérale sur iPad et Mac. Tu peux aussi
 ouvrir le fichier directement depuis Fichiers ou Mail avec « Ouvrir dans Do Money ». La première fois,
 l'app demande dans quel compte ranger le relevé et s'en souvient. Réimporter le même fichier, ou un
 relevé qui chevauche le précédent, ne crée jamais de doublon : importe toujours le relevé complet.</p>
@@ -42,22 +43,26 @@ relevé qui chevauche le précédent, ne crée jamais de doublon : importe toujo
 <h3>Les nouvelles transactions n'apparaissent pas sur mon autre appareil</h3>
 <p>La synchronisation passe par iCloud. Vérifie que le même compte Apple est connecté sur chaque
 appareil et que iCloud est activé pour Do Money (Réglages de l'appareil ▸ ton nom ▸ iCloud ▸ Apps).
-L'indicateur « En attente de synchro iCloud », en bas de la barre latérale ou en tête de l'onglet Plus,
-montre l'état. Une première synchronisation après une migration peut prendre plusieurs minutes.</p>
+La tuile iCloud, en bas de la barre latérale ou en tête de l'onglet <em>Plus</em>, montre l'état : la date
+de la dernière synchro, un envoi en attente ou une erreur. Touche-la pour le détail. Une première synchronisation après une migration peut prendre plusieurs minutes.</p>
 
 <h3>Comment partager mes finances avec mon ou ma conjoint(e) ?</h3>
-<p><em>Réglages ▸ Partage familial</em> : invite la personne par son compte Apple. Elle voit le livre
-familial et peut y travailler. Le livre de l'entreprise n'est jamais partagé.</p>
+<p>Le fichier principal ne se partage pas : il faut d'abord un fichier à part. Dans <em>Réglages ▸ Partage familial</em>,
+touche « Gérer le partage familial… », puis « Nouveau fichier à partager… » pour partir d'un fichier vide. Pour
+partager une copie de tes données, le même écran donne les étapes. Une fois ce fichier ouvert, reviens au même
+endroit, touche « Partager les finances de la famille… » et invite la personne par son compte Apple. Elle voit
+le livre familial et peut y travailler. Le livre de l'entreprise n'est jamais partagé.</p>
 
 <h3>Le solde de l'app ne correspond pas à celui de la banque</h3>
 <p>Après un import, l'app compare son solde à celui déclaré par la banque et signale tout écart
 (<em>Bilan de santé ▸ Solde vs banque</em>). Le plus souvent, il manque un relevé ou le solde
-d'ouverture du compte est à ajuster (<em>Plus ▸ Ajustement de solde</em>). <em>Plus ▸ Réconciliation</em>
+d'ouverture du compte est à ajuster (<em>Ajustement de solde</em>). <em>Réconciliation</em>
 permet de rapprocher un relevé ligne par ligne.</p>
 
 <h3>Mes données sont-elles sauvegardées ?</h3>
-<p>Oui : une sauvegarde complète est écrite chaque jour dans iCloud Drive ▸ Do Money ▸ Sauvegardes
-(la date s'affiche dans <em>Réglages ▸ Sécurité et synchro</em>). Tu peux aussi exporter ou restaurer une
+<p>Oui : une sauvegarde complète est écrite à l'ouverture de l'app, au plus une fois par jour, dans
+iCloud Drive ▸ Do Money ▸ Sauvegardes, ou dans le dossier Documents de l'app sans iCloud. Les 7 plus récentes
+sont gardées, et la date de la dernière s'affiche dans <em>Réglages ▸ iCloud et sauvegarde</em>. Tu peux aussi exporter ou restaurer une
 sauvegarde à tout moment depuis <em>Import / export</em>.</p>
 
 <h3>Comment remettre les livres au comptable ?</h3>
@@ -66,14 +71,22 @@ exporte l'exercice. Le classeur contient le grand livre, les sommaires et une fe
 Une fois l'exercice remis, <em>Clôture d'exercice</em> fige les transactions concernées.</p>
 
 <h3>Les fonctions d'intelligence artificielle</h3>
-<p>Elles sont facultatives et n'agissent qu'avec ta propre clé d'API, saisie dans les Réglages. Sans clé,
-tout fonctionne ; l'app ne fait alors aucune suggestion automatique. Aucun montant n'est jamais calculé
-par une IA.</p>
+<p>Elles sont facultatives : sans elles, le reste de l'app fonctionne. Sans clé d'API, seul le modèle d'Apple qui
+tourne sur l'appareil peut servir, si ton appareil l'offre, et rien n'est envoyé à un service d'IA. Pour utiliser
+un autre service, saisis ta propre clé dans <em>Réglages ▸ Conseiller IA ▸ Clés IA</em>. Aucun montant n'est jamais
+calculé par une IA.</p>
+<p>Une clé se crée chez le service de ton choix (Anthropic, Google, OpenAI, Groq ou Amazon) : la page de chaque
+service, dans l'app, a un bouton « Créer une clé chez… ». Il faut souvent un compte développeur, différent de l'abonnement
+à ChatGPT ou à Claude, et le service te facture ses réponses. Chaque appareil demande ensuite ton accord avant le
+premier envoi.</p>
 
 <h3>Comment effacer mes données ?</h3>
-<p><em>Réglages ▸ Zone dangereuse ▸ Tout effacer</em> supprime les données du fichier actif, y compris
-dans iCloud, après une confirmation écrite. Tu peux aussi supprimer l'app et ses données iCloud depuis les
-réglages de l'appareil.</p>
+<p><em>Réglages ▸ Zone dangereuse ▸ Vider ce fichier</em> supprime les données du fichier ouvert, y compris
+dans iCloud, après une confirmation écrite. <em>Tout supprimer</em> retire tous tes fichiers, sur cet appareil
+et dans iCloud : les fichiers que tu partages cessent d'être partagés, ceux qu'on t'a partagés sont quittés,
+et l'app repart de son accueil. Pour un seul fichier (le principal compris, s'il en reste un autre) :
+<em>Réglages ▸ Fichiers ▸ Supprimer le fichier</em>. Tu peux aussi supprimer l'app et ses données iCloud
+depuis les réglages de l'appareil.</p>
 
 <h2>Signaler un problème</h2>
 <p>Écris à <a href="mailto:dev.pnyx.appstore@gmail.com">dev.pnyx.appstore@gmail.com</a> en décrivant ce
